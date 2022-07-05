@@ -1,0 +1,1 @@
+**Seed URLs** are the starting points for the web crawler. They are initially provided by users. For PR-Crawler, they are links to pull requests of the specified project.
