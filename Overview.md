@@ -6,4 +6,14 @@ Typically, the architecture of a web crawler program is shown in the figure belo
 
 * **URL Frontier** is a priority queue that stores the URLs waiting to be crawled. Usually, it prioritizes the URLs in order to follow Politeness Policy. In order words, we don't want to overuse web resources. For PR-Crawler, we set a limit of concurrent requests and a retry interval.
 
-* **Fetcher** is a component that fetches URLs from the **URL frontier** and downloads the actual web pages. 
+* **Fetcher** is a component that fetches URLs from the **URL Frontier** and downloads the actual web pages. For optimization, it can be integrated with DNS and document deduplication.
+
+* **DNS Resolver** is to speed up DNS querying by mapping frequently visited domains to the actual IP addresses.
+
+* **Document Deduplication** is to avoid visiting the URLs that have been visited.
+
+* **Parser** is a component that searches useful contents from the page provided by **Fetcher**. Useful contents are sent to **Content Store** to save. If the parser has found URLs we are interested in, it will send them back to **URL Frontier** via URL Filter.
+
+* **URL Filter** is a component to filter URLs that we parse from the web page. If a URL is of our interest, it will push to **URL Frontier**. Otherwise, it will simply abort the URL.
+
+* **Content Store** is where we store the crawled contents. There are multiple ways for storage such as MySQL, MongoDB, and csv files.
