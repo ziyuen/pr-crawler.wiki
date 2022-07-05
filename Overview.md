@@ -8,7 +8,7 @@ Typically, the architecture of a web crawler program is shown in the figure belo
 
 * [URL Frontier](https://github.com/ziyuen/pr-crawler/wiki/URL-Frontier) is a priority queue that stores the URLs waiting to be crawled. Usually, it prioritizes the URLs in order to follow Politeness Policy. In order words, we don't want to overuse web resources. For PR-Crawler, we set a limit of concurrent requests and a retry interval.
 
-* **Fetcher** is a component that fetches URLs from the [URL Frontier](https://github.com/ziyuen/pr-crawler/wiki/URL-Frontier) and downloads the actual web pages. For optimization, it can be integrated with DNS and document deduplication.
+* **Fetcher** is a component that fetches URLs from [URL Frontier](https://github.com/ziyuen/pr-crawler/wiki/URL-Frontier) and downloads the actual web pages. For optimization, it can be integrated with DNS and document deduplication.
 
 * **DNS Resolver** is to speed up DNS query by mapping frequently visited domains to the actual IP addresses.
 
