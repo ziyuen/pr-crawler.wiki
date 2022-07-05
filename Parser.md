@@ -1,0 +1,1 @@
+**Parser** is a component that searches useful contents from the page provided by **Fetcher**. Useful contents are sent to **Content Store** to save. If the parser has found URLs we are interested in, it will send them back to **URL Frontier** via URL Filter.
