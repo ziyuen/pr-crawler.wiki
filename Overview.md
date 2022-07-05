@@ -8,7 +8,7 @@ Typically, the architecture of a web crawler program is shown in the figure belo
 
 * [URL Frontier](https://github.com/ziyuen/pr-crawler/wiki/URL-Frontier) is a priority queue that stores the URLs waiting to be crawled. Usually, it prioritizes the URLs in order to follow Politeness Policy. In order words, we don't want to overuse web resources. For PR-Crawler, we set a limit of concurrent requests and a retry interval.
 
-* **Fetcher** is a component that fetches URLs from the **URL Frontier** and downloads the actual web pages. For optimization, it can be integrated with DNS and document deduplication.
+* **Fetcher** is a component that fetches URLs from the [URL Frontier](https://github.com/ziyuen/pr-crawler/wiki/URL-Frontier) and downloads the actual web pages. For optimization, it can be integrated with DNS and document deduplication.
 
 * **DNS Resolver** is to speed up DNS query by mapping frequently visited domains to the actual IP addresses.
 
@@ -16,7 +16,7 @@ Typically, the architecture of a web crawler program is shown in the figure belo
 
 * [Parser](https://github.com/ziyuen/pr-crawler/wiki/Parser) is a component that searches useful contents from the page provided by **Fetcher**. Useful contents are sent to [Content Store](https://github.com/ziyuen/pr-crawler/wiki/Content-Store) to save. If the parser has found URLs we are interested in, it will send them back to [URL Frontier](https://github.com/ziyuen/pr-crawler/wiki/URL-Frontier) via **URL Filter**.
 
-* **URL Filter** is a component to filter URLs that we parse from the web page. If a URL is of our interest, it will push to **URL Frontier**. Otherwise, it will simply abort the URL.
+* **URL Filter** is a component to filter URLs that we parse from the web page. If a URL is of our interest, it will push to [URL Frontier](https://github.com/ziyuen/pr-crawler/wiki/URL-Frontier). Otherwise, it will simply abort the URL.
 
 * [Content Store](https://github.com/ziyuen/pr-crawler/wiki/Content-Store) is where we store the crawled contents. There are multiple ways for storage such as MySQL, MongoDB, and csv files.
 
