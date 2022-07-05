@@ -1,0 +1,1 @@
+**Content Store** is where we store the crawled contents. There are multiple ways for storage such as MySQL, MongoDB, and csv files.
