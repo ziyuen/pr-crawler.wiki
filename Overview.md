@@ -4,7 +4,7 @@ Typically, the architecture of a web crawler program is shown in the figure belo
 
 ![image](https://user-images.githubusercontent.com/46212662/177274290-35b0fab7-a89b-452b-9270-af58eb86c754.png)
 
-* **Seed URLs** are the starting points for the web crawler. They are initially provided by users. For PR-Crawler, they are links to pull requests of the specified project.
+* [Seed URLs](https://github.com/ziyuen/pr-crawler/wiki/Seed-URLs) are the starting points for the web crawler. They are initially provided by users. For PR-Crawler, they are links to pull requests of the specified project.
 
 * **URL Frontier** is a priority queue that stores the URLs waiting to be crawled. Usually, it prioritizes the URLs in order to follow Politeness Policy. In order words, we don't want to overuse web resources. For PR-Crawler, we set a limit of concurrent requests and a retry interval.
 
