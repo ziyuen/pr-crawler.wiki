@@ -1,5 +1,5 @@
-Overview
-Seed URLs
-URL Frontier
-Parser
-Content Store
+* Overview
+* Seed URLs
+* URL Frontier
+* Parser
+* Content Store
