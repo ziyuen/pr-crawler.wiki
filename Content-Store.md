@@ -1,13 +1,14 @@
 **Content Store** is where we store the crawled contents. There are multiple ways for storage such as MySQL, MongoDB, and csv files.
 
 Since we use MongoDB for now, here we only discuss the scenarios using MongoDB. Our database is called "ALTER_PRS" and the scraped items are in a collection called "LINKED_PRS". You can change these names in the corresponding files:
+
 In `settings.py`,
 ```python
 MONGO_HOST = 'localhost'
 MONGO_PORT = '27017'
 MONGO_DATABASE = 'ALTER_PRS'
 ```
-In `pipelines.py",
+In `pipelines.py`,
 ```python
 collection_name = 'LINKED_PRS'
 ```
@@ -36,7 +37,7 @@ db.getCollection('LINKED_PRS').aggregate
 );
 ```
 
-### 2. Delete all the pull requests whose link issue has only one pull request
+### 2. Delete all the pull requests whose link issue has less than two pull request
 ```
 db.getCollection('LINKED_PRS').aggregate
 ([
