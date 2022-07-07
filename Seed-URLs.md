@@ -6,7 +6,7 @@ To get seed URLs from Github, you should first create a [PyGithub](https://pygit
 g = Github('access_token')  
 ```
 
-After creating the agent, you can specify a project name to crawl. You can also customize the pull requests you want to crawl with parameters. The agent will find the URLs of pull requests in the project, which serve as seed URLs. 
+After creating the agent, you can specify a project name to crawl. You can also customize the pull requests you want to crawl by modifying the parameters. The agent will find the URLs of pull requests in the project, which serve as seed URLs. 
 
 ```py
 # you need to specify the project name
