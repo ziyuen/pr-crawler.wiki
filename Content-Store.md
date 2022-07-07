@@ -1,7 +1,7 @@
 **Content Store** is where we store the crawled contents. There are multiple ways for storage such as MySQL, MongoDB, and csv files.
 
 Since we use MongoDB for now, here we only discuss the scenarios using MongoDB. Our database is called "ALTER_PRS" and the scraped items are in a collection called "LINKED_PRS". You can change these names in the corresponding files:
-In `settings.py",
+In `settings.py`,
 ```python
 MONGO_HOST = 'localhost'
 MONGO_PORT = '27017'
