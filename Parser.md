@@ -52,40 +52,4 @@ class GithubalprItem(scrapy.Item):
     review_comments = scrapy.Field()
     time_span = scrapy.Field()
 ```
-Items will be saved to the content store via the pipeline. For now, PR-Crawler uses a MongoDB agent to store the items. You can use other database agents or just write to files while processing items in the pipeline. To do this, change the code in `pipelines.py`:
-```python
-# Define your item pipelines here
-#
-# Don't forget to add your pipeline to the ITEM_PIPELINES setting
-# See: https://doc.scrapy.org/en/latest/topics/item-pipeline.html
-from pymongo import MongoClient
-from scrapy.exceptions import DropItem
-
-class GithubalprPipeline(object):
-    collection_name = 'LINKED_PRS'
-
-    def __init__(self, mongo_host, mongo_port, mongo_database):
-        self.mongo_host = mongo_host
-        self.mongo_port = mongo_port
-        self.mongo_database = mongo_database
-        print("Created database client!")
-
-    @classmethod
-    def from_crawler(cls, crawler):
-        return cls(
-            crawler.settings.get('MONGO_HOST'),
-            int(crawler.settings.get('MONGO_PORT')),
-            crawler.settings.get('MONGO_DATABASE')
-        )
-
-    def open_spider(self, spider):
-        self.client = MongoClient(host=self.mongo_host, port=self.mongo_port)
-        self.database = self.client[self.mongo_database]
-        self.collection = self.database[self.collection_name]
-
-    def close_spider(self, spider):
-        self.client.close()
-
-    def process_item(self, item, spider):
-        self.collection.insert_one(dict(item))
-```
+Items will be saved to the content store via the pipeline. For now, PR-Crawler uses a MongoDB agent to store the items. You can use other database agents or just write to files while processing items in the pipeline. To do this, change the code in `pipelines.py`. For further processing the data in MongoDB, check the instruction in [Content Store](https://github.com/ziyuen/pr-crawler/wiki/Content-Store).
